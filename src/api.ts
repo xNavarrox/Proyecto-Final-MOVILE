@@ -1,5 +1,7 @@
 import Constants from 'expo-constants';
 
+const hostedProxyUrl = 'https://biblioteca-utr-web-rho.vercel.app';
+
 type RequestOptions = {
   method?: string;
   body?: unknown;
@@ -30,6 +32,7 @@ export class ApiError extends Error {
 function getProxyUrl() {
   const configuredUrl = process.env.EXPO_PUBLIC_API_URL?.trim().replace(/\/+$/, '');
   if (configuredUrl) return configuredUrl;
+  if (!__DEV__) return hostedProxyUrl;
 
   const bundleUrl = Constants.manifest2?.launchAsset?.url;
   const hostUri = Constants.expoConfig?.hostUri;

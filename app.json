@@ -2,7 +2,7 @@
   "expo": {
     "name": "Proyecto Mobile",
     "slug": "proyecto-mobile",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -16,7 +16,9 @@
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "package": "com.bibliotecautr.mobile",
+      "versionCode": 3
     },
     "plugins": [
       "expo-secure-store"

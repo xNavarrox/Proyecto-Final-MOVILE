@@ -6,13 +6,10 @@ const apiOrigin = 'https://proyecto-idgs9-v1.onrender.com';
 const libraryRoutes = [
   [/^\/api\/auth\/(?:login|register)$/, ['POST']],
   [/^\/api\/auth\/me$/, ['GET']],
-  [/^\/api\/books$/, ['GET', 'POST']],
+  [/^\/api\/books$/, ['GET']],
   [/^\/api\/books\/categories$/, ['GET']],
-  [/^\/api\/books\/\d+$/, ['GET', 'PUT']],
+  [/^\/api\/books\/\d+$/, ['GET']],
   [/^\/api\/loans\/books$/, ['GET', 'POST']],
-  [/^\/api\/loans\/books\/\d+\/return$/, ['PATCH']],
-  [/^\/api\/users$/, ['GET']],
-  [/^\/api\/users\/\d+\/role$/, ['PATCH']],
 ];
 
 function sendError(response, status, code, message) {
@@ -30,7 +27,12 @@ config.server.enhanceMiddleware = (middleware, server) => {
   return (request, response, next) => {
     const { pathname, search } = new URL(request.url ?? '/', 'http://localhost');
     const route = libraryRoutes.find(([pattern]) => pattern.test(pathname));
-    if (!route) return metro(request, response, next);
+    if (!route) {
+      if (pathname.startsWith('/api/')) {
+        return sendError(response, 404, 'NOT_FOUND', 'Ruta no disponible en la app móvil.');
+      }
+      return metro(request, response, next);
+    }
 
     const [, methods] = route;
     if (!methods.includes(request.method)) {

@@ -12,6 +12,7 @@ import { styles } from '../styles/authStyles';
 import MainTabs from './MainTabs';
 
 const sessionKey = 'biblioteca-utr.session-token';
+const userOnlyMessage = 'Inicia sesión con una cuenta de usuario para usar la app móvil.';
 
 export default function AppNavigator() {
   const [screen, setScreen] = useState('login');
@@ -33,10 +34,11 @@ export default function AppNavigator() {
         const user = await getCurrentUser(token, controller.signal);
         if (controller.signal.aborted) return;
 
-        if (user) {
+        if (user?.rol === 'USER') {
           setSession({ token, user });
         } else {
           await deleteItemAsync(sessionKey);
+          if (user && !controller.signal.aborted) setError(userOnlyMessage);
         }
       } catch {
         if (!controller.signal.aborted) {
@@ -66,6 +68,8 @@ export default function AppNavigator() {
   }, [token]);
 
   async function signIn(data) {
+    if (data.user?.rol !== 'USER') throw new Error(userOnlyMessage);
+
     try {
       await setItemAsync(sessionKey, data.token);
     } catch {
